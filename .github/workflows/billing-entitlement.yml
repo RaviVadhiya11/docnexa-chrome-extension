@@ -1,0 +1,19 @@
+name: Test billing entitlement rules
+on:
+  push:
+    paths:
+      - 'supabase/functions/docnexa-chrome-billing-pilot/**'
+      - 'tests/billing-entitlement.mjs'
+      - '.github/workflows/billing-entitlement.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fixtures:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/billing-entitlement.mjs
