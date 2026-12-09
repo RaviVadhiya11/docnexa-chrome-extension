@@ -1,4 +1,4 @@
-// Deployment pending. No credentials or payment activation in source.
+// Live plan and webhook registration verified. Checkout deployment/activation remains pending.
 import { withSupabase } from "npm:@supabase/server@1";
 const API="https://api-m.paypal.com";
 const planEnv={monthly:"DOCNEXA_PAYPAL_MONTHLY_PLAN",yearly:"DOCNEXA_PAYPAL_YEARLY_PLAN"} as const;
@@ -24,19 +24,30 @@ function approval(s:any){const link=s.links?.find((l:any)=>l.rel==="approve")?.h
 export default {fetch:withSupabase({auth:"user"},async(req,ctx)=>{
  try{
   if(req.method!=="POST")return response({error:"Method not allowed."},405);
-  if(Deno.env.get("DOCNEXA_CHROME_BILLING_ENABLED")!=="true")return response({error:"Premium billing is not enabled."},503);
+  
   const userId=ctx.userClaims?.id;if(!userId)return response({error:"Sign in required."},401);
   // Fetch current user, including email confirmation, rather than trusting editable metadata.
   const {data:auth,error:authError}=await ctx.supabase.auth.getUser();if(authError||auth.user?.id!==userId||!auth.user.email_confirmed_at)return response({error:"Confirm your email and sign in again."},401);
-  const {action,plan}=await req.json();const db=ctx.supabaseAdmin.from("docnexa_chrome_subscriptions");
+  const {action,plan}=await req.json();
+  // While end-to-end tests are pending, only an explicitly configured pilot account can use checkout.
+  const enabled=Deno.env.get("DOCNEXA_CHROME_BILLING_ENABLED")==="true"&&!!Deno.env.get("DOCNEXA_PAYPAL_WEBHOOK_ID")&&Deno.env.get("DOCNEXA_CHROME_PILOT_USER_ID")===userId;
+  if(!enabled)return action==="status"?response({active:false,userId,validUntil:null,checkoutEnabled:false}):response({error:"Checkout is not enabled."},503);
+  const db=ctx.supabaseAdmin.from("docnexa_chrome_subscriptions");
   let {data:record,error}=await db.select("*").eq("user_id",userId).maybeSingle();if(error)throw Error("Membership storage unavailable.");
   const planIds={monthly:Deno.env.get(planEnv.monthly)||configuredPlanIds.monthly,yearly:Deno.env.get(planEnv.yearly)||configuredPlanIds.yearly};
   if(action==="status"){
    if(!record?.paypal_id)return response({active:false,userId});
    const id=planIds[record.plan as Plan];if(!id)throw Error("Membership plan unavailable.");
    const s=await paypal("/v1/billing/subscriptions/"+encodeURIComponent(record.paypal_id));
-   const active=ownership(s,userId,id)&&paid(s);
-   return response({active,userId,validUntil:active?new Date(Math.min(Date.now()+120000,Date.parse(s.billing_info.next_billing_time))).toISOString():null});
+   // Require a signed sale-completed event for the same subscription; fail closed on refund/reversal.
+   const events=await ctx.supabaseAdmin.from("docnexa_chrome_paypal_events").select("event_type,sale_id,event_time").eq("subscription_id",record.paypal_id).order("event_time",{ascending:false}).limit(1000);
+   if(events.error)throw Error("Payment events unavailable.");
+   const sales=(events.data||[]).filter(e=>e.event_type==="PAYMENT.SALE.COMPLETED"&&e.sale_id);
+   const latest=sales[0];
+   const reversals=latest?await ctx.supabaseAdmin.from("docnexa_chrome_paypal_events").select("event_id").eq("sale_id",latest.sale_id).in("event_type",["PAYMENT.SALE.REFUNDED","PAYMENT.SALE.REVERSED"]).limit(1):null;
+   if(reversals?.error)throw Error("Payment reversal check unavailable.");
+   const active=ownership(s,userId,id)&&paid(s)&&s.billing_info?.last_payment?.amount?.currency_code==="USD"&&Number(s.billing_info?.last_payment?.amount?.value)===Number(expected[record.plan as Plan].value)&&!!latest&&Date.parse(latest.event_time)>=Date.parse(s.billing_info.last_payment.time)-300000&&!reversals?.data?.length;
+   return response({active,userId,checkoutEnabled:true,validUntil:active?new Date(Math.min(Date.now()+120000,Date.parse(s.billing_info.next_billing_time))).toISOString():null});
   }
   if(action!=="checkout"||!["monthly","yearly"].includes(plan))return response({error:"Unsupported request."},400);
   const planId=planIds[plan as Plan];if(!planId)throw Error("Live plan not configured.");await checkPlan(plan,planId);
@@ -53,7 +64,7 @@ export default {fetch:withSupabase({auth:"user"},async(req,ctx)=>{
   }
   // Same persisted request ID on retries; do not create another payment after idempotency retention.
   if(Date.now()-Date.parse(record.created_at)>3600000)return response({error:"Checkout needs support review before retrying."},409);
-  const returnUrl=Deno.env.get("DOCNEXA_BILLING_RETURN_URL");if(!returnUrl||new URL(returnUrl).protocol!=="https:")throw Error("Checkout return URL not configured.");
+  const returnUrl=Deno.env.get("DOCNEXA_BILLING_RETURN_URL")||"https://xayptkukxsmogxsnpnpa.supabase.co/functions/v1/docnexa-chrome-checkout-return";if(!returnUrl||new URL(returnUrl).protocol!=="https:")throw Error("Checkout return URL not configured.");
   const s=await paypal("/v1/billing/subscriptions","POST",{plan_id:planId,custom_id:userId,application_context:{brand_name:"DocNexa",user_action:"SUBSCRIBE_NOW",return_url:returnUrl,cancel_url:returnUrl}},record.request_id);
   if(!/^I-[A-Z0-9]+$/.test(s.id))throw Error("Invalid subscription ID.");
   const updated=await db.update({paypal_id:s.id}).eq("user_id",userId).eq("request_id",record.request_id).is("paypal_id",null);
