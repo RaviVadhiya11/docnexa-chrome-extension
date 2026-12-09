@@ -18,10 +18,12 @@ async function main(){
  const ids=await page.locator('#cards .tile').evaluateAll(nodes=>nodes.map(n=>n.dataset.tool));assert.equal(ids.length,35);assert.equal(new Set(ids).size,35);
  const shot=async n=>{await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:path.join(assets,n+'.png'),animations:'disabled'});};
  await shot('01-dashboard');
+ await page.locator('.top [data-membership]').click();await page.locator('.premium-dialog[open]').waitFor();assert.ok(await page.locator('[data-plan=monthly]').isDisabled());assert.ok(await page.locator('[data-plan=yearly]').isDisabled());await shot('00-premium');await page.locator('.premium-dialog [aria-label=Close]').click();
  for(const id of ids){await page.goto(studio+'#'+id);await page.locator('#workspace').waitFor({state:'visible'});if(['documents','locker','trash'].includes(id))await page.locator('#panel h2').waitFor();else await page.locator('#run').waitFor();assert.ok((await page.locator('#toolname').innerText()).trim());}
  console.log('All 35 dashboard tool routes loaded; popup available.');
  async function go(id){await page.goto(studio+'#'+id);await page.locator('#workspace').waitFor({state:'visible'});}
  async function run(name){await page.locator('#run').click();await page.waitForFunction(()=>document.querySelector('#run')&&!document.querySelector('#run').disabled,{},{timeout:180000});assert.equal(await page.locator('#status').getAttribute('class'),'');const link=page.locator('#result a[download]').first();await link.waitFor();const blob=await link.evaluate(async a=>Array.from(new Uint8Array(await (await fetch(a.href)).arrayBuffer())));assert.ok(blob.length>0,name+' output empty');return Uint8Array.from(blob);}
+ await go('protect');await page.locator('#run').click();await page.locator('.premium-dialog[open]').waitFor();assert.equal(await page.locator('#result a[download]').count(),0);await page.locator('.premium-dialog [aria-label=Close]').click();
  await go('images');await page.locator('#files').setInputFiles(fixture);const pdf=await run('Images to PDF');assert.equal((await PDFDocument.load(pdf)).getPageCount(),1);
  await page.getByRole('button',{name:'Save to My Documents',exact:true}).click();await page.getByRole('button',{name:'Saved to My Documents',exact:true}).waitFor();
  await go('documents');const row=page.locator('.library-row').first();await row.waitFor();await row.getByRole('button',{name:'Move to Trash'}).click();
@@ -29,7 +31,7 @@ async function main(){
  const input={name:'sample.pdf',mimeType:'application/pdf',buffer:Buffer.from(pdf)};
  await go('merge');await page.locator('#files').setInputFiles([input,{...input,name:'sample-copy.pdf'}]);const merged=await run('Merge PDF');assert.equal((await PDFDocument.load(merged)).getPageCount(),2);await shot('02-merge-pdf');
  await go('ocr');await page.locator('#files').setInputFiles(fixture);const txt=await run('OCR');assert.match(Buffer.from(txt).toString(),/DOCNEXA/i);await shot('03-ocr');
- await go('locker');await page.locator('#panel input[type=file]').setInputFiles(input);await page.locator('#panel input[type=password]').fill('Demo-passphrase-2026');await page.getByRole('button',{name:'Encrypt & save'}).click();await page.locator('.library-row').first().waitFor();await shot('05-secure-locker');
+ await go('locker');await page.locator('#panel input[type=file]').setInputFiles(input);await page.locator('#panel input[type=password]').fill('Demo-passphrase-2026');await page.getByRole('button',{name:'Encrypt & save'}).click();await page.locator('.library-row').first().waitFor();// Locker tested; keep listing to five screenshots.
  assert.deepEqual(errors,[]);assert.deepEqual(remote,[]);
  console.log('Browser tests passed: PDF export and merge, OCR, save, trash, restore, encrypted storage, local-only page requests.');
  }finally{await context.close();fs.rmSync(profile,{recursive:true,force:true});}

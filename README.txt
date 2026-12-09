@@ -1,5 +1,5 @@
 # DocNexa – PDF Scanner & Editor (Chrome)
-Version 1.5.0. Browser adaptation of the Android DocNexa home screen (Royal Blue / Light Blue, Quick Access, Smart Scanner, colored cards and Android branding).
+Version 1.6.0. Browser adaptation of the Android DocNexa home screen (Royal Blue / Light Blue, Quick Access, Smart Scanner, colored cards and Android branding).
 
 Build the packaged extension via **Actions → Build Chrome Extension → Run workflow**. Download the artifact, extract the outer archive, then use the inner ZIP for Chrome Web Store or extract it for Load unpacked on desktop Chrome. The build bundles PDF-lib 1.17.1 locally. No remote scripts are executed by the extension.
 
@@ -23,3 +23,6 @@ Adds AI Portrait Background Remover with MODNet (Apache-2.0; Xenova/modnet, pinn
 
 ## Chrome Web Store preparation
 See [listing copy and submission checklist](docs/store-listing.md). The build workflow also attempts a real Chromium unpacked-extension smoke test and generates separate 1280 × 800 screenshot and promotional assets. Review results in Actions; the core package is uploaded before browser tests, so an available ZIP alone does not certify browser testing. Enable GitHub Pages from main /docs and verify the public privacy URL before submission. No store submission has been made.
+
+## Version 1.6.0 — Premium preview
+Retains 36 tool routes/features: 24 Free, 12 Premium. Adds header Premium button, monthly/yearly plans, membership dialog, login/signup/restore controls, and fail-closed tool execution gate. Existing locker and documents remain accessible. Proposed USD 2.99/month and USD 19.99/year. Live payments and auth are intentionally disabled pending backend access and approved PayPal plans; no remote permissions in this build. The server-side billing function and SQL are provided as undeployed source; see docs/premium-setup.md. Do not publish as a purchasable subscription until all readiness checks pass. Local gate is not tamper-proof DRM.
