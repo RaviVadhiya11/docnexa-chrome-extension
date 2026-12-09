@@ -25,5 +25,9 @@ for(const entry of matching){const row=document.createElement('div');row.classNa
 if(trash){actions.append(btn('Restore',async()=>{entry.trash=false;await write('put',entry);await render(id,host);}),btn('Delete permanently',async()=>{if(!confirm('Permanently delete '+entry.name+' from DocNexa?'))return;await write('delete',entry.id);await render(id,host);}));}else{actions.append(btn(entry.locked?'Unlock & download':'Download',async()=>{if(entry.locked){const p=await askPassword();if(p!==null)download(await unseal(entry,p),entry.name);}else download(entry.blob,entry.name);}),btn('Move to Trash',async()=>{entry.trash=true;await write('put',entry);await render(id,host);}));}
 row.append(name,meta,actions);host.append(row);}
 }
-return {save,render,seal,unseal};
+async function listPublic(){return (await list()).filter(d=>!d.locked&&!d.trash);}
+async function changePublic(id,change){const d=await db();return new Promise((resolve,reject)=>{const tx=d.transaction('documents','readwrite'),store=tx.objectStore('documents'),r=store.get(id);let failure;tx.oncomplete=()=>failure?reject(failure):resolve();tx.onabort=tx.onerror=()=>reject(failure||tx.error||Error('Storage operation failed.'));r.onsuccess=()=>{const e=r.result;if(!e||e.locked||e.trash){failure=Error('File unavailable.');tx.abort();return;}change(e);store.put(e);};});}
+async function renamePublic(id,name){if(typeof name!=='string'||!name.trim()||name.length>240||/[\\/\u0000-\u001f]/.test(name))throw Error('Choose a valid file name.');return changePublic(id,e=>{e.name=name;});}
+async function trashPublic(id){return changePublic(id,e=>{e.trash=true;});}
+return {save,render,seal,unseal,listPublic,renamePublic,trashPublic};
 })();

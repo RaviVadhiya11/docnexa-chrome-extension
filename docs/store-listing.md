@@ -31,3 +31,5 @@ Privacy URL: enable GitHub Pages from main /docs, then verify https://ravivadhiy
 - Publish and verify privacy URL. Complete single purpose, permission justification, privacy declarations, support and distribution fields. Submit for review in developer dashboard. Approval is not guaranteed.
 
 Chrome identity permission supports user-initiated Google authentication via Supabase, disabled until exact redirect registration. Does not grant Google Drive access.
+
+Version 2.0.0 includes Image Studio batch conversion, resizing, center crop and rotate/flip, and All Documents Viewer with local PDF page rendering and image previews, basic text previews for DOCX/XLSX/PPTX/TXT/CSV. Legacy DOC/XLS/PPT require a compatible external application. Image/Office limits apply. Google login, direct Drive, remote AI and public payments are not active.

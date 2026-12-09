@@ -49,5 +49,5 @@ if(id==='rastercompress'){bounds(doc,30,1,doc.numPages);if(![96,144,200].include
 throw Error('Unsupported tool.');
 });
 }
-return {ids:Object.keys(fields),fields,run,xlsx};
+return {ids:Object.keys(fields),fields,run,xlsx,extractOffice};
 })();
