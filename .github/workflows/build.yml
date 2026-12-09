@@ -15,8 +15,15 @@ jobs:
           node-version: '22'
       - name: Bundle local PDF engine
         run: |
-          npm install --prefix .build-deps --ignore-scripts --no-audit --no-fund --save-exact pdf-lib@1.17.1 pdfjs-dist@4.10.38 fflate@0.8.2 tesseract.js@6.0.1 tesseract.js-core@6.0.0 @tesseract.js-data/eng@1.0.0 pptxgenjs@3.12.0 @cantoo/pdf-lib@2.11.1
-          mkdir -p vendor
+          npm install --prefix .build-deps --ignore-scripts --no-audit --no-fund --save-exact pdf-lib@1.17.1 pdfjs-dist@4.10.38 fflate@0.8.2 tesseract.js@6.0.1 tesseract.js-core@6.0.0 @tesseract.js-data/eng@1.0.0 pptxgenjs@3.12.0 @cantoo/pdf-lib@2.11.1 onnxruntime-web@1.22.0
+          mkdir -p vendor/portrait
+          cp .build-deps/node_modules/onnxruntime-web/dist/ort.wasm.min.mjs vendor/portrait/
+          cp .build-deps/node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.{mjs,wasm} vendor/portrait/
+          cp .build-deps/node_modules/onnxruntime-web/LICENSE vendor/portrait/ORT-LICENSE
+          cp /usr/share/common-licenses/Apache-2.0 vendor/portrait/MODNet-LICENSE
+          curl --fail --location --retry 3 --max-time 180 'https://huggingface.co/Xenova/modnet/resolve/c61fb909bcae504ff5af27da3d1b41ef50f0416b/onnx/model.onnx' -o vendor/portrait/model.onnx
+          echo '07c308cf0fc7e6e8b2065a12ed7fc07e1de8febb7dc7839d7b7f15dd66584df9  vendor/portrait/model.onnx' | sha256sum -c -
+          printf '%s\n' 'MODNet by ZHKKKe et al.; ONNX conversion by Xenova. Apache-2.0. https://huggingface.co/Xenova/modnet/tree/c61fb909bcae504ff5af27da3d1b41ef50f0416b' > vendor/portrait/NOTICE.txt
           cp .build-deps/node_modules/@cantoo/pdf-lib/dist/pdf-lib.esm.min.js vendor/pdf-crypto.mjs
           license=$(find .build-deps/node_modules/@cantoo/pdf-lib -maxdepth 1 -iname 'license*' -type f | head -n 1)
           test -n "$license"
@@ -56,6 +63,8 @@ jobs:
           node --check more.js
           node --check office.js
           node --check secure.js
+          node --check portrait.js
+          node tests/portrait.cjs
           python tests/ocr-fixture.py
           node tests/security.cjs
           python tests/verify-pdfs.py
@@ -66,7 +75,7 @@ jobs:
       - name: Package extension
         run: |
           mkdir -p dist
-          zip -r dist/DocNexa-Chrome-Extension.zip manifest.json popup.html popup.js studio.html studio.js engine.js advanced.js library.js more.js office.js secure.js style.css privacy.html icons vendor
+          zip -r dist/DocNexa-Chrome-Extension.zip manifest.json popup.html popup.js studio.html studio.js engine.js advanced.js library.js more.js office.js secure.js portrait.js style.css privacy.html icons vendor
           unzip -t dist/DocNexa-Chrome-Extension.zip
       - uses: actions/upload-artifact@v4
         with:

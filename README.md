@@ -1,5 +1,5 @@
 # DocNexa – PDF Scanner & Editor (Chrome)
-Version 1.4.0. Browser adaptation of the Android DocNexa home screen (Royal Blue / Light Blue, Quick Access, Smart Scanner, colored cards and Android branding).
+Version 1.5.0. Browser adaptation of the Android DocNexa home screen (Royal Blue / Light Blue, Quick Access, Smart Scanner, colored cards and Android branding).
 
 Build the packaged extension via **Actions → Build Chrome Extension → Run workflow**. Download the artifact, extract the outer archive, then use the inner ZIP for Chrome Web Store or extract it for Load unpacked on desktop Chrome. The build bundles PDF-lib 1.17.1 locally. No remote scripts are executed by the extension.
 
@@ -17,3 +17,6 @@ Adds 6 local tools: English image OCR, scanned PDF to text (up to 10 pages), PDF
 
 ## Version 1.4.0
 Adds AES-256 PDF opening-password protection using @cantoo/pdf-lib 2.11.1 and English searchable PDF conversion using local Tesseract PDF output. The searchable tool rebuilds selected scanned pages (maximum ten); it does not retain forms, signatures or links. Passwords are not recoverable. Keep originals. The independent CI tests validate an encrypted file with a second PDF engine and check OCR output text. Chrome end-to-end testing remains required. AI assistant, Google Drive, cloud login, subscription and AI segmentation are not included.
+
+## Version 1.5.0
+Adds AI Portrait Background Remover with MODNet (Apache-2.0; Xenova/modnet, pinned model revision c61fb909bcae504ff5af27da3d1b41ef50f0416b) and locally bundled ONNX Runtime Web. No remote model loading at runtime. Optimized for people, not general-purpose product segmentation. See docs/cloud-integration.md for remaining shared-account, cloud, AI assistant and billing prerequisites. No cloud features enabled and no backend changed.
