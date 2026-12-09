@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "DocNexa – PDF Scanner & Editor",
-  "version": "1.1.0",
-  "description": "Scan document photos, merge and split PDFs, add signatures, convert images and create invoices locally.",
+  "version": "1.2.0",
+  "description": "Scan photos, edit and convert PDFs, manage documents and encrypt files locally.",
   "permissions": [
     "activeTab"
   ],
