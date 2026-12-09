@@ -33,3 +33,5 @@ Privacy URL: enable GitHub Pages from main /docs, then verify https://ravivadhiy
 Chrome identity permission supports user-initiated Google authentication via Supabase, disabled until exact redirect registration. Does not grant Google Drive access.
 
 Version 2.0.0 includes Image Studio batch conversion, resizing, center crop and rotate/flip, and All Documents Viewer with local PDF page rendering and image previews, basic text previews for DOCX/XLSX/PPTX/TXT/CSV. Legacy DOC/XLS/PPT require a compatible external application. Image/Office limits apply. Google login, direct Drive, remote AI and public payments are not active.
+
+Version 2.1.0: Image Studio adds social resize, watermark, original image ZIP, manual white brush and premium portrait background color replacement. Premium batch processing. 4K/8K UHD export supports PNG/JPG/WebP, with interpolation rather than AI super-resolution and a 35 MP limit. No real payment, AI cloud or Google OAuth activation implied.

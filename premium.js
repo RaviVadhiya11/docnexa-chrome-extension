@@ -1,7 +1,7 @@
 'use strict';
 globalThis.Premium=(()=>{
 const config=DocNexaBillingConfig;
-const paid=new Set(['signature','pdfword','pdfexcel','pdfppt','officepdf','pdfocr','searchable','protect','upscale','aibg','rastercompress','annotate']);
+const paid=new Set(['signature','pdfword','pdfexcel','pdfppt','officepdf','pdfocr','searchable','protect','upscale','aibg','rastercompress','annotate','imagebackground','batchconverter']);
 let session=null,entitlement=null,dialog=null,epoch=0,checkoutAllowed=false;
 const configured=()=>config.enabled===true&&/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(config.projectUrl)&&/^sb_publishable_/.test(config.publishableKey);
 const billingEnabled=()=>configured()&&config.billingEnabled===true;

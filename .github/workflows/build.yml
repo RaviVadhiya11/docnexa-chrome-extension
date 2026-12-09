@@ -69,6 +69,7 @@ jobs:
           node --check premium.js
           node --check google-auth.js
           node --check workspace-plus.js
+          node --check image-pro.js
           node tests/google-auth.cjs
           node --check billing-config.js
           node --check cloud.js
@@ -88,7 +89,7 @@ jobs:
       - name: Package extension
         run: |
           mkdir -p dist
-          zip -r dist/DocNexa-Chrome-Extension.zip manifest.json popup.html popup.js studio.html studio.js engine.js advanced.js library.js more.js office.js secure.js portrait.js premium.js google-auth.js workspace-plus.js billing-config.js cloud.js assistant.js cloud-init.js style.css privacy.html icons vendor
+          zip -r dist/DocNexa-Chrome-Extension.zip manifest.json popup.html popup.js studio.html studio.js engine.js advanced.js library.js more.js office.js secure.js portrait.js premium.js google-auth.js image-pro.js workspace-plus.js billing-config.js cloud.js assistant.js cloud-init.js style.css privacy.html icons vendor
           unzip -t dist/DocNexa-Chrome-Extension.zip
       - uses: actions/upload-artifact@v4
         with:
