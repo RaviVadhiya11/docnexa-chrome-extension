@@ -1,0 +1,37 @@
+name: Payment pilot browser verification
+on:
+  push:
+    paths: ['tests/pilot-browser.cjs','.github/workflows/pilot-browser.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: DocNexa-Payment-Pilot-NOT-FOR-STORE
+          run-id: '48324542711'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: .pilot-download
+      - name: Install actual pilot extension and Chromium
+        run: |
+          mkdir -p .pilot-browser-extension
+          unzip -q .pilot-download/DocNexa-Payment-Pilot.zip -d .pilot-browser-extension
+          npm install --prefix .pilot-test-deps --ignore-scripts --no-audit --no-fund --save-exact playwright@1.56.1
+          .pilot-test-deps/node_modules/.bin/playwright install --with-deps chromium
+      - name: Test checkout and entitlement UI with isolated simulated responses
+        run: node tests/pilot-browser.cjs
+      - name: Re-run server entitlement fixture tests
+        run: node tests/billing-entitlement.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Payment-Pilot-Simulated-Test-Evidence
+          path: pilot-test-evidence
+          if-no-files-found: error
