@@ -29,11 +29,15 @@ jobs:
           cp .build-deps/node_modules/tesseract.js/dist/{tesseract.min.js,worker.min.js} vendor/ocr/
           cp .build-deps/node_modules/tesseract.js-core/*.wasm* vendor/ocr/core/
           cp .build-deps/node_modules/@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz vendor/ocr/lang/
-          cp .build-deps/node_modules/tesseract.js/LICENSE vendor/ocr/Tesseract-LICENSE
-          cp .build-deps/node_modules/tesseract.js-core/LICENSE vendor/ocr/Core-LICENSE
+          license=$(find .build-deps/node_modules/tesseract.js -maxdepth 1 -iname 'license*' -type f | head -n 1)
+          if [ -n "$license" ]; then cp "$license" vendor/ocr/Tesseract-LICENSE; else cp /usr/share/common-licenses/Apache-2.0 vendor/ocr/Tesseract-LICENSE; fi
+          license=$(find .build-deps/node_modules/tesseract.js-core -maxdepth 1 -iname 'license*' -type f | head -n 1)
+          if [ -n "$license" ]; then cp "$license" vendor/ocr/Core-LICENSE; else cp /usr/share/common-licenses/Apache-2.0 vendor/ocr/Core-LICENSE; fi
           cp .build-deps/node_modules/pptxgenjs/dist/pptxgen.bundle.js vendor/
-          cp .build-deps/node_modules/pptxgenjs/LICENSE vendor/PptxGenJS-LICENSE
-          cp .build-deps/node_modules/tesseract.js/LICENSE vendor/ocr/lang/Apache-2.0-LICENSE
+          license=$(find .build-deps/node_modules/pptxgenjs -maxdepth 1 -iname 'license*' -type f | head -n 1)
+          test -n "$license"
+          cp "$license" vendor/PptxGenJS-LICENSE
+          cp /usr/share/common-licenses/Apache-2.0 vendor/ocr/lang/Apache-2.0-LICENSE
           printf '%s\n' 'English model: @tesseract.js-data/eng 1.0.0, 4.0.0_best_int; Apache-2.0; https://github.com/naptha/tessdata' > vendor/ocr/lang/NOTICE.txt
       - name: Use Android DocNexa icon
         run: |
