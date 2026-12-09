@@ -15,8 +15,12 @@ jobs:
           node-version: '22'
       - name: Bundle local PDF engine
         run: |
-          npm install --prefix .build-deps --ignore-scripts --no-audit --no-fund --save-exact pdf-lib@1.17.1 pdfjs-dist@4.10.38 fflate@0.8.2 tesseract.js@6.0.1 tesseract.js-core@6.0.0 @tesseract.js-data/eng@1.0.0 pptxgenjs@3.12.0
+          npm install --prefix .build-deps --ignore-scripts --no-audit --no-fund --save-exact pdf-lib@1.17.1 pdfjs-dist@4.10.38 fflate@0.8.2 tesseract.js@6.0.1 tesseract.js-core@6.0.0 @tesseract.js-data/eng@1.0.0 pptxgenjs@3.12.0 @cantoo/pdf-lib@2.11.1
           mkdir -p vendor
+          cp .build-deps/node_modules/@cantoo/pdf-lib/dist/pdf-lib.esm.min.js vendor/pdf-crypto.mjs
+          license=$(find .build-deps/node_modules/@cantoo/pdf-lib -maxdepth 1 -iname 'license*' -type f | head -n 1)
+          test -n "$license"
+          cp "$license" vendor/pdf-crypto-LICENSE
           cp .build-deps/node_modules/pdf-lib/dist/pdf-lib.min.js vendor/
           cp .build-deps/node_modules/pdf-lib/LICENSE.md vendor/pdf-lib-LICENSE.md
           cp .build-deps/node_modules/pdfjs-dist/build/pdf.min.mjs vendor/pdf.mjs
@@ -41,7 +45,7 @@ jobs:
           printf '%s\n' 'English model: @tesseract.js-data/eng 1.0.0, 4.0.0_best_int; Apache-2.0; https://github.com/naptha/tessdata' > vendor/ocr/lang/NOTICE.txt
       - name: Use Android DocNexa icon
         run: |
-          python -m pip install Pillow==11.3.0
+          python -m pip install Pillow==11.3.0 'pypdf[crypto]==6.1.3'
           python -c "from PIL import Image; im=Image.open('icons/android-brand.webp').convert('RGBA'); [im.resize((s,s),Image.Resampling.LANCZOS).save(f'icons/{s}.png') for s in (16,32,48,128)]"
       - name: Validate source
         run: |
@@ -51,6 +55,10 @@ jobs:
           node --check library.js
           node --check more.js
           node --check office.js
+          node --check secure.js
+          python tests/ocr-fixture.py
+          node tests/security.cjs
+          python tests/verify-pdfs.py
           node tests/smoke.cjs
           node --check popup.js
           python -m json.tool manifest.json > /dev/null
@@ -58,7 +66,7 @@ jobs:
       - name: Package extension
         run: |
           mkdir -p dist
-          zip -r dist/DocNexa-Chrome-Extension.zip manifest.json popup.html popup.js studio.html studio.js engine.js advanced.js library.js more.js office.js style.css privacy.html icons vendor
+          zip -r dist/DocNexa-Chrome-Extension.zip manifest.json popup.html popup.js studio.html studio.js engine.js advanced.js library.js more.js office.js secure.js style.css privacy.html icons vendor
           unzip -t dist/DocNexa-Chrome-Extension.zip
       - uses: actions/upload-artifact@v4
         with:
