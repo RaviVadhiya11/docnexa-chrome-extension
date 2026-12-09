@@ -19,7 +19,9 @@ jobs:
           mkdir -p vendor/portrait
           cp .build-deps/node_modules/onnxruntime-web/dist/ort.wasm.min.mjs vendor/portrait/
           cp .build-deps/node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.{mjs,wasm} vendor/portrait/
-          cp .build-deps/node_modules/onnxruntime-web/LICENSE vendor/portrait/ORT-LICENSE
+          license=$(find .build-deps/node_modules/onnxruntime-web -maxdepth 1 -iname 'license*' -type f | head -n 1)
+          if [ -n "$license" ]; then cp "$license" vendor/portrait/ORT-LICENSE; else curl --fail --location --retry 3 https://raw.githubusercontent.com/microsoft/onnxruntime/v1.22.0/LICENSE -o vendor/portrait/ORT-LICENSE; fi
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/microsoft/onnxruntime/v1.22.0/ThirdPartyNotices.txt -o vendor/portrait/ORT-ThirdPartyNotices.txt
           cp /usr/share/common-licenses/Apache-2.0 vendor/portrait/MODNet-LICENSE
           curl --fail --location --retry 3 --max-time 180 'https://huggingface.co/Xenova/modnet/resolve/c61fb909bcae504ff5af27da3d1b41ef50f0416b/onnx/model.onnx' -o vendor/portrait/model.onnx
           echo '07c308cf0fc7e6e8b2065a12ed7fc07e1de8febb7dc7839d7b7f15dd66584df9  vendor/portrait/model.onnx' | sha256sum -c -
