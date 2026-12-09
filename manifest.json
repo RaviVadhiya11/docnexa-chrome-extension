@@ -1,1 +1,25 @@
-{"manifest_version":3,"name":"DocNexa – PDF & Document Studio","version":"1.0.0","description":"Create PDFs from images and text, scan documents, resize and compress images, and capture browser pages locally.","permissions":["activeTab"],"action":{"default_title":"DocNexa Studio","default_popup":"popup.html","default_icon":{"16":"icons/16.png","32":"icons/32.png","48":"icons/48.png","128":"icons/128.png"}},"icons":{"16":"icons/16.png","32":"icons/32.png","48":"icons/48.png","128":"icons/128.png"}}
+{
+  "manifest_version": 3,
+  "name": "DocNexa – PDF Scanner & Editor",
+  "version": "1.1.0",
+  "description": "Scan document photos, merge and split PDFs, add signatures, convert images and create invoices locally.",
+  "permissions": [
+    "activeTab"
+  ],
+  "action": {
+    "default_title": "DocNexa Studio",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}

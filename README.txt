@@ -1,12 +1,10 @@
-DocNexa – PDF & Document Studio 1.0.0
+# DocNexa – PDF Scanner & Editor (Chrome)
+Version 1.1.0. Browser adaptation of the Android DocNexa home screen (Royal Blue / Light Blue, Quick Access, Smart Scanner, colored cards and Android branding).
 
-INSTALL FOR TESTING (desktop Chrome):
-1. Unzip the package into a folder.
-2. Open chrome://extensions/ and enable Developer mode.
-3. Click Load unpacked and choose the extracted folder containing manifest.json.
-4. Pin DocNexa and open the popup or full studio.
+Build the packaged extension via **Actions → Build Chrome Extension → Run workflow**. Download the artifact, extract the outer archive, then use the inner ZIP for Chrome Web Store or extract it for Load unpacked on desktop Chrome. The build bundles PDF-lib 1.17.1 locally. No remote scripts are executed by the extension.
 
-Chrome Web Store: upload the ZIP as a new item (manifest.json is at its root).
-Before submission: test every tool on desktop Chrome, supply store screenshots and listing text, publish the included privacy text at a public URL, and complete store disclosures. Review and approval are not guaranteed.
+Tools: Images to PDF, document photo scanner (filters/rotation), image-based Text to PDF, image compressor, resizer, converter, PDF viewer, visible tab screenshot, merge, split, page extract/reorder, rotate, watermark, visual signature, PDF parse/page count, passport photo crop, basic invoice maker.
 
-Included: images to PDF, document photo filters to PDF, image-based text to PDF, image compression, resize, conversion, local PDF viewer/print, visible tab screenshot. All processing is local. PDF generation is image-based. A4 page output uses margins. No OCR, PDF merge/split, encryption, native camera scanner, subscription or cloud storage in this version. No external code or remote dependencies.
+Not implemented: Android ML Kit auto-crop/OCR, PDF content editing, Office conversion, password protection/redaction, true digital signatures, encrypted Doc Locker, file history/trash, Google Drive, Supabase login, ads and Premium billing. No fake buttons. All tools currently local/free. The Android app is unchanged.
+
+Before publishing, test every workflow on real desktop Chrome. A green package build does not certify browser functionality. Review the privacy policy and store disclosures.

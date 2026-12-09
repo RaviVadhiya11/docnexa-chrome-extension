@@ -13,17 +13,28 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Bundle local PDF engine
+        run: |
+          npm install --prefix .build-deps --ignore-scripts --no-audit --no-fund --save-exact pdf-lib@1.17.1
+          mkdir -p vendor
+          cp .build-deps/node_modules/pdf-lib/dist/pdf-lib.min.js vendor/
+          cp .build-deps/node_modules/pdf-lib/LICENSE.md vendor/pdf-lib-LICENSE.md
+      - name: Use Android DocNexa icon
+        run: |
+          python -m pip install Pillow==11.3.0
+          python -c "from PIL import Image; im=Image.open('icons/android-brand.webp').convert('RGBA'); [im.resize((s,s),Image.Resampling.LANCZOS).save(f'icons/{s}.png') for s in (16,32,48,128)]"
       - name: Validate source
         run: |
           node --check engine.js
           node --check studio.js
+          node --check advanced.js
           node --check popup.js
           python -m json.tool manifest.json > /dev/null
           python -c "import json,pathlib; m=json.load(open('manifest.json')); assert m['manifest_version']==3; assert all(pathlib.Path(p).is_file() for p in m['icons'].values()); assert pathlib.Path(m['action']['default_popup']).is_file()"
       - name: Package extension
         run: |
           mkdir -p dist
-          zip -r dist/DocNexa-Chrome-Extension.zip manifest.json popup.html popup.js studio.html studio.js engine.js style.css privacy.html icons
+          zip -r dist/DocNexa-Chrome-Extension.zip manifest.json popup.html popup.js studio.html studio.js engine.js advanced.js style.css privacy.html icons vendor
           unzip -t dist/DocNexa-Chrome-Extension.zip
       - uses: actions/upload-artifact@v4
         with:
