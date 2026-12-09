@@ -32,3 +32,6 @@ Adds Google Drive backup/restore dialog, manual PDF download and Drive website f
 
 ## Version 1.8.0 — Shared DocNexa account
 The existing DocNexa Cloud project is connected and the supplied publishable key verified against project keys. A server-only subscription table with RLS and revoked anonymous/authenticated privileges is installed. The deployed docnexa-chrome-billing function currently verifies signed-in, email-confirmed users and returns inactive membership; it rejects checkout. The earlier PayPal implementation remains a draft in docs/paypal-billing-draft.ts and must not be deployed before production checks. Account UI is enabled independently of payments. No live purchase or end-to-end user sign-in has yet been verified. Google OAuth and remote AI are still disabled. Existing Android functions and storage policies were not changed.
+
+## Version 1.9.0
+Google sign-in implementation using Supabase authorization code + PKCE and Chrome identity. Disabled until exact stable extension redirect registration; see docs/google-login-setup.md. Existing email/password retained. No Android account or provider changed. No live payment or Drive activation.

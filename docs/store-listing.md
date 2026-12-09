@@ -1,4 +1,4 @@
-# Chrome Web Store listing — DocNexa v1.8.0
+# Chrome Web Store listing — DocNexa v1.9.0
 Title: DocNexa – PDF Scanner & Editor
 Category: Productivity
 Language: English
@@ -29,3 +29,5 @@ Privacy URL: enable GitHub Pages from main /docs, then verify https://ravivadhiy
 - Download Store-Listing-Assets artifact. Review the actual 1280 × 800 screenshots before upload. Use icon 128 × 128 from the extension. Review the small promo tile (440 × 280).
 - Check all tools manually in desktop Chrome, including capture, OCR, conversions, errors, password protection and locker recovery/backup. Automated smoke coverage is not full testing.
 - Publish and verify privacy URL. Complete single purpose, permission justification, privacy declarations, support and distribution fields. Submit for review in developer dashboard. Approval is not guaranteed.
+
+Chrome identity permission supports user-initiated Google authentication via Supabase, disabled until exact redirect registration. Does not grant Google Drive access.
