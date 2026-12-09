@@ -1,0 +1,18 @@
+from PIL import Image, ImageDraw, ImageFont
+from pathlib import Path
+out=Path("store-assets")
+out.mkdir(exist_ok=True)
+im=Image.new("RGB",(440,280),"#F4F8FF")
+d=ImageDraw.Draw(im)
+d.rounded_rectangle((17,17,423,263),radius=24,fill="#DCEAFF")
+icon=Image.open("icons/128.png").convert("RGBA").resize((84,84))
+im.paste(icon,(28,32),icon)
+bold=lambda n:ImageFont.truetype("DejaVuSans-Bold.ttf",n)
+regular=lambda n:ImageFont.truetype("DejaVuSans.ttf",n)
+d.text((126,36),"DocNexa",font=bold(31),fill="#172B4D")
+d.text((128,78),"PDF Scanner & Editor",font=regular(16),fill="#155DCF")
+d.text((31,139),"Scan • Convert • Secure",font=bold(22),fill="#172B4D")
+d.text((31,184),"Private document tools for Chrome",font=regular(16),fill="#52698A")
+d.rounded_rectangle((31,220,188,248),radius=14,fill="#155DCF")
+d.text((42,225),"Local processing",font=regular(14),fill="white")
+im.save(out/"small-promo-440x280.png")

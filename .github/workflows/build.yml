@@ -84,3 +84,20 @@ jobs:
           name: DocNexa-Chrome-Extension
           path: dist/DocNexa-Chrome-Extension.zip
           if-no-files-found: error
+      - name: Install Chromium browser test
+        run: |
+          npm install --prefix .build-deps --ignore-scripts --no-audit --no-fund --save-exact playwright@1.56.1
+          .build-deps/node_modules/.bin/playwright install --with-deps chromium
+      - name: Test real unpacked Chromium extension and capture store screenshots
+        run: |
+          mkdir -p .test-extension
+          unzip -q dist/DocNexa-Chrome-Extension.zip -d .test-extension
+          node tests/browser.cjs
+          python tests/promo.py
+          cp icons/128.png store-assets/store-icon-128.png
+          cp docs/store-listing.md docs/privacy.html store-assets/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Store-Listing-Assets
+          path: store-assets/
+          if-no-files-found: error

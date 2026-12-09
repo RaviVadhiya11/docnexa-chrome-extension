@@ -20,3 +20,6 @@ Adds AES-256 PDF opening-password protection using @cantoo/pdf-lib 2.11.1 and En
 
 ## Version 1.5.0
 Adds AI Portrait Background Remover with MODNet (Apache-2.0; Xenova/modnet, pinned model revision c61fb909bcae504ff5af27da3d1b41ef50f0416b) and locally bundled ONNX Runtime Web. No remote model loading at runtime. Optimized for people, not general-purpose product segmentation. See docs/cloud-integration.md for remaining shared-account, cloud, AI assistant and billing prerequisites. No cloud features enabled and no backend changed.
+
+## Chrome Web Store preparation
+See [listing copy and submission checklist](docs/store-listing.md). The build workflow also attempts a real Chromium unpacked-extension smoke test and generates separate 1280 × 800 screenshot and promotional assets. Review results in Actions; the core package is uploaded before browser tests, so an available ZIP alone does not certify browser testing. Enable GitHub Pages from main /docs and verify the public privacy URL before submission. No store submission has been made.

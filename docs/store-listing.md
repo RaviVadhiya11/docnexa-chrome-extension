@@ -1,0 +1,31 @@
+# Chrome Web Store listing — DocNexa v1.5.0
+Title: DocNexa – PDF Scanner & Editor
+Category: Productivity
+Language: English
+Developer: PixelFire Studio
+Support: business@pixelfirestudio.in
+
+## Description
+DocNexa is a private document workspace for creating, converting and organizing files directly in Chrome. Turn document photos into PDFs, merge and split pages, add text overlays, watermarks and visual signatures, and protect PDF copies with an opening password.
+
+Convert PDF pages to JPG or PowerPoint slides, extract selectable text into Word, Excel or plain text, and create PDFs from Office text. Recognize printed English text in images and scanned PDFs using locally bundled OCR. Resize, compress and convert images, prepare passport-size photo crops, create basic invoices and remove portrait backgrounds with an offline AI model.
+
+Save files to My Documents, restore items from Trash, or encrypt important file contents in Secure Doc Locker with a personal passphrase. Processing is local; this version has no accounts, ads, paid plans, cloud sync or external AI service.
+
+Important limitations: Office conversions do not reproduce exact layout; PDF to Excel extracts text rows; PDF to PowerPoint uses page images. Upscale uses interpolation, not AI super-resolution. The scanner processes imported document photos, not automatic camera edge detection. OCR supports English. Raster compression and searchable PDF conversion rebuild pages and may remove forms, links or signatures. Keep originals and a backup of local files.
+
+## Single purpose
+Local document creation, conversion, processing and organization, including related image preparation.
+
+## Permission justification
+activeTab: permits capturing the visible tab only when the user explicitly clicks Capture tab. No host permissions are requested. The manifest permits locally bundled WebAssembly for OCR and portrait processing; no remote executable code is loaded.
+
+## Privacy fields
+Review the packaged source and actual behavior before submission. The extension processes selected documents and screenshots on the user's device; there is no developer collection, sale, analytics or transmission of these files. Explicit saves use IndexedDB; locker file contents are encrypted but metadata is not. No ads, subscriptions or login. Declare data handling according to the dashboard's definitions, not as a blanket claim that the app never handles personal information.
+Privacy URL: enable GitHub Pages from main /docs, then verify https://ravivadhiya11.github.io/docnexa-chrome-extension/privacy.html is publicly accessible before entering it. This URL is intended, not verified live.
+
+## Submission checklist
+- Download the extension artifact, extract the outer Actions archive, and upload the inner DocNexa-Chrome-Extension.zip (manifest at root).
+- Download Store-Listing-Assets artifact. Review the actual 1280 × 800 screenshots before upload. Use icon 128 × 128 from the extension. Review the small promo tile (440 × 280).
+- Check all tools manually in desktop Chrome, including capture, OCR, conversions, errors, password protection and locker recovery/backup. Automated smoke coverage is not full testing.
+- Publish and verify privacy URL. Complete single purpose, permission justification, privacy declarations, support and distribution fields. Submit for review in developer dashboard. Approval is not guaranteed.
