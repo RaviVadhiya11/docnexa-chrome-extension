@@ -1,0 +1,32 @@
+name: Build Chrome Extension
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate source
+        run: |
+          node --check engine.js
+          node --check studio.js
+          node --check popup.js
+          python -m json.tool manifest.json > /dev/null
+          python -c "import json,pathlib; m=json.load(open('manifest.json')); assert m['manifest_version']==3; assert all(pathlib.Path(p).is_file() for p in m['icons'].values()); assert pathlib.Path(m['action']['default_popup']).is_file()"
+      - name: Package extension
+        run: |
+          mkdir -p dist
+          zip -r dist/DocNexa-Chrome-Extension.zip manifest.json popup.html popup.js studio.html studio.js engine.js style.css privacy.html icons
+          unzip -t dist/DocNexa-Chrome-Extension.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DocNexa-Chrome-Extension
+          path: dist/DocNexa-Chrome-Extension.zip
+          if-no-files-found: error
