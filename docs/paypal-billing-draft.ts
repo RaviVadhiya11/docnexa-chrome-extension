@@ -2,6 +2,8 @@
 import { withSupabase } from "npm:@supabase/server@1";
 const API="https://api-m.paypal.com";
 const planEnv={monthly:"DOCNEXA_PAYPAL_MONTHLY_PLAN",yearly:"DOCNEXA_PAYPAL_YEARLY_PLAN"} as const;
+// Owner-created live plans, transcribed from PayPal dashboard; API verification pending.
+const configuredPlanIds={"monthly":"P-9MU79973YN9348224NMMNSEI","yearly":"P-1UA66436CJ270793DNMMNS6Q"} as const;
 const expected={monthly:{value:"2.99",unit:"MONTH"},yearly:{value:"19.99",unit:"YEAR"}} as const;
 type Plan=keyof typeof planEnv;
 const response=(data:unknown,status=200)=>Response.json(data,{status,headers:{"Cache-Control":"no-store"}});
@@ -28,7 +30,7 @@ export default {fetch:withSupabase({auth:"user"},async(req,ctx)=>{
   const {data:auth,error:authError}=await ctx.supabase.auth.getUser();if(authError||auth.user?.id!==userId||!auth.user.email_confirmed_at)return response({error:"Confirm your email and sign in again."},401);
   const {action,plan}=await req.json();const db=ctx.supabaseAdmin.from("docnexa_chrome_subscriptions");
   let {data:record,error}=await db.select("*").eq("user_id",userId).maybeSingle();if(error)throw Error("Membership storage unavailable.");
-  const planIds={monthly:Deno.env.get(planEnv.monthly),yearly:Deno.env.get(planEnv.yearly)};
+  const planIds={monthly:Deno.env.get(planEnv.monthly)||configuredPlanIds.monthly,yearly:Deno.env.get(planEnv.yearly)||configuredPlanIds.yearly};
   if(action==="status"){
    if(!record?.paypal_id)return response({active:false,userId});
    const id=planIds[record.plan as Plan];if(!id)throw Error("Membership plan unavailable.");
