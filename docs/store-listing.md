@@ -1,4 +1,4 @@
-# Chrome Web Store listing — DocNexa v1.6.0
+# Chrome Web Store listing — DocNexa v1.7.0
 Title: DocNexa – PDF Scanner & Editor
 Category: Productivity
 Language: English
@@ -10,7 +10,7 @@ DocNexa is a private document workspace for creating, converting and organizing 
 
 Convert PDF pages to JPG or PowerPoint slides, extract selectable text into Word, Excel or plain text, and create PDFs from Office text. Recognize printed English text in images and scanned PDFs using locally bundled OCR. Resize, compress and convert images, prepare passport-size photo crops, create basic invoices and remove portrait backgrounds with an offline AI model.
 
-Save files to My Documents, restore items from Trash, or encrypt important file contents in Secure Doc Locker with a personal passphrase. Document processing is local. Essential tools are free; 12 advanced tools are reserved for Premium. Membership preview currently shows proposed monthly and annual plans; purchases and account sign-in are disabled pending backend verification. Do not submit this subscription build as a finished paid product until checkout and entitlement tests pass. No ads or cloud sync.
+Save files to My Documents, restore items from Trash, or encrypt important file contents in Secure Doc Locker with a personal passphrase. Document processing is local. Essential tools are free; 12 advanced tools are reserved for Premium. Membership preview currently shows proposed monthly and annual plans; purchases and account sign-in are disabled pending backend verification. Do not submit this subscription build as a finished paid product until checkout and entitlement tests pass. No ads or automatic cloud sync. Google Drive manual backup and local AI text-review workspace are available; direct OAuth and AI transmission are disabled pending setup.
 
 Important limitations: Office conversions do not reproduce exact layout; PDF to Excel extracts text rows; PDF to PowerPoint uses page images. Upscale uses interpolation, not AI super-resolution. The scanner processes imported document photos, not automatic camera edge detection. OCR supports English. Raster compression and searchable PDF conversion rebuild pages and may remove forms, links or signatures. Keep originals and a backup of local files.
 

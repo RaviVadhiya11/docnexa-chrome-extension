@@ -1,0 +1,1 @@
+'use strict';document.querySelectorAll('[data-cloud]').forEach(b=>b.onclick=()=>b.dataset.cloud==='drive'?CloudStudio.show():DocumentAssistant.show());if(location.hash==='#drive'){location.hash='home';CloudStudio.show();}else if(location.hash==='#ai'){location.hash='home';DocumentAssistant.show();}

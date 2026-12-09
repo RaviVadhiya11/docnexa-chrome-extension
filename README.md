@@ -1,5 +1,5 @@
 # DocNexa – PDF Scanner & Editor (Chrome)
-Version 1.6.0. Browser adaptation of the Android DocNexa home screen (Royal Blue / Light Blue, Quick Access, Smart Scanner, colored cards and Android branding).
+Version 1.7.0. Browser adaptation of the Android DocNexa home screen (Royal Blue / Light Blue, Quick Access, Smart Scanner, colored cards and Android branding).
 
 Build the packaged extension via **Actions → Build Chrome Extension → Run workflow**. Download the artifact, extract the outer archive, then use the inner ZIP for Chrome Web Store or extract it for Load unpacked on desktop Chrome. The build bundles PDF-lib 1.17.1 locally. No remote scripts are executed by the extension.
 
@@ -26,3 +26,6 @@ See [listing copy and submission checklist](docs/store-listing.md). The build wo
 
 ## Version 1.6.0 — Premium preview
 Retains 36 tool routes/features: 24 Free, 12 Premium. Adds header Premium button, monthly/yearly plans, membership dialog, login/signup/restore controls, and fail-closed tool execution gate. Existing locker and documents remain accessible. Proposed USD 2.99/month and USD 19.99/year. Live payments and auth are intentionally disabled pending backend access and approved PayPal plans; no remote permissions in this build. The server-side billing function and SQL are provided as undeployed source; see docs/premium-setup.md. Do not publish as a purchasable subscription until all readiness checks pass. Local gate is not tamper-proof DRM.
+
+## Version 1.7.0 — Cloud workspace
+Adds Google Drive backup/restore dialog, manual PDF download and Drive website flow, optional Chrome identity OAuth implementation with app-created backup listing and SHA-256 restore validation, plus AI PDF Assistant text extraction, review and explicit consent UI. Direct Drive access is disabled until the Chrome-specific OAuth client and exact permissions are configured. Remote AI remains disabled until the dedicated authenticated Premium endpoint is deployed and tested. See docs/drive-setup.md and docs/ai-setup.md. Existing 36 tools and billing preview remain; no changes to Android or its database.

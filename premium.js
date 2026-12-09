@@ -30,5 +30,7 @@ dialog.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>act(b,async()=>{
 dialog.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>dialog.close());update();if(!configured())notice.textContent='Proposed prices. Live payment and account setup are pending; purchasing is disabled.';else notice.textContent='Recurring subscription. Review total price and terms at PayPal before approving.';dialog.showModal();
 }
 function init(){document.querySelectorAll('[data-membership]').forEach(b=>b.onclick=open);if(location.hash==='#premium'){location.hash='home';open();}paint();}
-return {isPaid,active,allow,open,init,configured};
+const aiConfigured=()=>configured()&&config.aiEnabled===true;
+async function askAI(data){if(!aiConfigured()||!active())throw Error('Verified Premium membership and AI setup are required.');const result=await api('/functions/v1/docnexa-chrome-ai',data,session.token);if(typeof result.answer!=='string'||!result.answer.trim())throw Error('No answer returned.');return result.answer;}
+return {isPaid,active,allow,open,init,configured,aiConfigured,askAI};
 })();
