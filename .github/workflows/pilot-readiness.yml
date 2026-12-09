@@ -1,0 +1,17 @@
+name: Verify restricted payment pilot
+on:
+  push:
+    paths: ['.github/workflows/pilot-readiness.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check pilot environment and reject anonymous checkout
+        run: |
+          curl -fsS --max-time 30 'https://xayptkukxsmogxsnpnpa.supabase.co/functions/v1/docnexa-paypal-readiness' -o result.json
+          python -c "import json; r=json.load(open('result.json')); assert r.get('ready') is True; print('Pilot environment verified')"
+          code=$(curl -sS --max-time 30 -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/json' -d '{"action":"checkout","plan":"monthly"}' 'https://xayptkukxsmogxsnpnpa.supabase.co/functions/v1/docnexa-chrome-billing-pilot')
+          test "$code" = 401
+          echo 'Anonymous checkout rejected'
