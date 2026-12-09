@@ -73,6 +73,7 @@ jobs:
           node --check cloud-init.js
           node tests/cloud.cjs
           node tests/premium.cjs
+          node tests/cloud-account.cjs
           node tests/portrait.cjs
           python tests/ocr-fixture.py
           node tests/security.cjs

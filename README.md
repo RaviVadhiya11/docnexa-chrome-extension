@@ -1,5 +1,5 @@
 # DocNexa – PDF Scanner & Editor (Chrome)
-Version 1.7.0. Browser adaptation of the Android DocNexa home screen (Royal Blue / Light Blue, Quick Access, Smart Scanner, colored cards and Android branding).
+Version 1.8.0. Browser adaptation of the Android DocNexa home screen (Royal Blue / Light Blue, Quick Access, Smart Scanner, colored cards and Android branding).
 
 Build the packaged extension via **Actions → Build Chrome Extension → Run workflow**. Download the artifact, extract the outer archive, then use the inner ZIP for Chrome Web Store or extract it for Load unpacked on desktop Chrome. The build bundles PDF-lib 1.17.1 locally. No remote scripts are executed by the extension.
 
@@ -29,3 +29,6 @@ Retains 36 tool routes/features: 24 Free, 12 Premium. Adds header Premium button
 
 ## Version 1.7.0 — Cloud workspace
 Adds Google Drive backup/restore dialog, manual PDF download and Drive website flow, optional Chrome identity OAuth implementation with app-created backup listing and SHA-256 restore validation, plus AI PDF Assistant text extraction, review and explicit consent UI. Direct Drive access is disabled until the Chrome-specific OAuth client and exact permissions are configured. Remote AI remains disabled until the dedicated authenticated Premium endpoint is deployed and tested. See docs/drive-setup.md and docs/ai-setup.md. Existing 36 tools and billing preview remain; no changes to Android or its database.
+
+## Version 1.8.0 — Shared DocNexa account
+The existing DocNexa Cloud project is connected and the supplied publishable key verified against project keys. A server-only subscription table with RLS and revoked anonymous/authenticated privileges is installed. The deployed docnexa-chrome-billing function currently verifies signed-in, email-confirmed users and returns inactive membership; it rejects checkout. The earlier PayPal implementation remains a draft in docs/paypal-billing-draft.ts and must not be deployed before production checks. Account UI is enabled independently of payments. No live purchase or end-to-end user sign-in has yet been verified. Google OAuth and remote AI are still disabled. Existing Android functions and storage policies were not changed.

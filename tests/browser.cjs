@@ -18,7 +18,7 @@ async function main(){
  const ids=await page.locator('#cards .tile').evaluateAll(nodes=>nodes.map(n=>n.dataset.tool));assert.equal(ids.length,35);assert.equal(new Set(ids).size,35);
  const shot=async n=>{await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:path.join(assets,n+'.png'),animations:'disabled'});};
  await shot('01-dashboard');
- await page.locator('.top [data-membership]').click();await page.locator('.premium-dialog[open]').waitFor();assert.ok(await page.locator('[data-plan=monthly]').isDisabled());assert.ok(await page.locator('[data-plan=yearly]').isDisabled());await shot('00-premium');await page.locator('.premium-dialog [aria-label=Close]').click();
+ await page.locator('.top [data-membership]').click();await page.locator('.premium-dialog[open]').waitFor();assert.ok(await page.locator('[data-plan=monthly]').isDisabled());assert.ok(await page.locator('[data-plan=yearly]').isDisabled());assert.ok(await page.locator('#premium-email').isEnabled());assert.ok(await page.locator('#premium-signup').isEnabled());await shot('00-premium');await page.locator('.premium-dialog [aria-label=Close]').click();
  for(const id of ids){await page.goto(studio+'#'+id);await page.locator('#workspace').waitFor({state:'visible'});if(['documents','locker','trash'].includes(id))await page.locator('#panel h2').waitFor();else await page.locator('#run').waitFor();assert.ok((await page.locator('#toolname').innerText()).trim());}
  console.log('All 35 dashboard tool routes loaded; popup available.');
  async function go(id){await page.goto(studio+'#'+id);await page.locator('#workspace').waitFor({state:'visible'});}

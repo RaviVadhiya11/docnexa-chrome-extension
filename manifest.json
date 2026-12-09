@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "DocNexa – PDF Scanner & Editor",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "description": "Scan and recognize document text, convert PDFs and Office files, manage and encrypt documents locally.",
   "permissions": [
     "activeTab"
@@ -24,5 +24,8 @@
   },
   "content_security_policy": {
     "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
-  }
+  },
+  "host_permissions": [
+    "https://xayptkukxsmogxsnpnpa.supabase.co/*"
+  ]
 }

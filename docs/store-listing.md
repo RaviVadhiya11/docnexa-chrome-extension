@@ -1,4 +1,4 @@
-# Chrome Web Store listing — DocNexa v1.7.0
+# Chrome Web Store listing — DocNexa v1.8.0
 Title: DocNexa – PDF Scanner & Editor
 Category: Productivity
 Language: English
@@ -10,7 +10,7 @@ DocNexa is a private document workspace for creating, converting and organizing 
 
 Convert PDF pages to JPG or PowerPoint slides, extract selectable text into Word, Excel or plain text, and create PDFs from Office text. Recognize printed English text in images and scanned PDFs using locally bundled OCR. Resize, compress and convert images, prepare passport-size photo crops, create basic invoices and remove portrait backgrounds with an offline AI model.
 
-Save files to My Documents, restore items from Trash, or encrypt important file contents in Secure Doc Locker with a personal passphrase. Document processing is local. Essential tools are free; 12 advanced tools are reserved for Premium. Membership preview currently shows proposed monthly and annual plans; purchases and account sign-in are disabled pending backend verification. Do not submit this subscription build as a finished paid product until checkout and entitlement tests pass. No ads or automatic cloud sync. Google Drive manual backup and local AI text-review workspace are available; direct OAuth and AI transmission are disabled pending setup.
+Save files to My Documents, restore items from Trash, or encrypt important file contents in Secure Doc Locker with a personal passphrase. Document processing is local. Essential tools are free; 12 advanced tools are reserved for Premium. Membership preview currently shows proposed monthly and annual plans; shared DocNexa account sign-in and signup are enabled, and purchases remain disabled. Do not submit this subscription build as a finished paid product until checkout and entitlement tests pass. No ads or automatic cloud sync. Google Drive manual backup and local AI text-review workspace are available; direct OAuth and AI transmission are disabled pending setup.
 
 Important limitations: Office conversions do not reproduce exact layout; PDF to Excel extracts text rows; PDF to PowerPoint uses page images. Upscale uses interpolation, not AI super-resolution. The scanner processes imported document photos, not automatic camera edge detection. OCR supports English. Raster compression and searchable PDF conversion rebuild pages and may remove forms, links or signatures. Keep originals and a backup of local files.
 
@@ -18,10 +18,10 @@ Important limitations: Office conversions do not reproduce exact layout; PDF to 
 Local document creation, conversion, processing and organization, including related image preparation.
 
 ## Permission justification
-activeTab: permits capturing the visible tab only when the user explicitly clicks Capture tab. No host permissions are requested. The manifest permits locally bundled WebAssembly for OCR and portrait processing; no remote executable code is loaded.
+activeTab: permits capturing the visible tab only when the user explicitly clicks Capture tab. Host access to the specific DocNexa Supabase domain is used only for authentication and membership verification. The manifest permits locally bundled WebAssembly for OCR and portrait processing; no remote executable code is loaded.
 
 ## Privacy fields
-Review the packaged source and actual behavior before submission. The extension processes selected documents and screenshots on the user's device; there is no developer collection, sale, analytics or transmission of these files. Explicit saves use IndexedDB; locker file contents are encrypted but metadata is not. No ads. Subscription and login are disabled in this build. Revise privacy disclosures before enabling them. Declare data handling according to the dashboard's definitions, not as a blanket claim that the app never handles personal information.
+Review the packaged source and actual behavior before submission. The extension processes selected documents and screenshots on the user's device; there is no developer collection, sale, analytics or transmission of these files. Explicit saves use IndexedDB; locker file contents are encrypted but metadata is not. No ads. Payment checkout is disabled. Account authentication processes email, password and session data through Supabase. Complete actual sign-in, confirmation, sign-out and deletion tests before publishing. Declare data handling according to the dashboard's definitions, not as a blanket claim that the app never handles personal information.
 Privacy URL: enable GitHub Pages from main /docs, then verify https://ravivadhiya11.github.io/docnexa-chrome-extension/privacy.html is publicly accessible before entering it. This URL is intended, not verified live.
 
 ## Submission checklist
