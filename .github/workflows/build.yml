@@ -78,6 +78,7 @@ jobs:
           node tests/cloud.cjs
           node tests/drive-flow.cjs
           node tests/premium.cjs
+          node tests/public-billing-entitlement.mjs
           node tests/cloud-account.cjs
           node tests/portrait.cjs
           python tests/ocr-fixture.py
