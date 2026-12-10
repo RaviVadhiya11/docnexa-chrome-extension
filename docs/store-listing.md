@@ -1,8 +1,8 @@
-# Chrome Web Store listing — DocNexa v2.1.5
+# Chrome Web Store listing — DocNexa v2.1.6
 Title: DocNexa – PDF Scanner & Editor
 Category: Productivity
 Language: English
-Developer: PixelFire Studio
+Developer: ToolNexa AI
 Support: business@pixelfirestudio.in
 
 ## Description
