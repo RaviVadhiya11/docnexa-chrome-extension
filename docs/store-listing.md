@@ -1,9 +1,9 @@
-# Chrome Web Store listing — DocNexa v2.1.6
+# Chrome Web Store listing — DocNexa v2.1.7
 Title: DocNexa – PDF Scanner & Editor
 Category: Productivity
 Language: English
 Developer: ToolNexa AI
-Support: business@pixelfirestudio.in
+Support: business@toolnexaai.com
 
 ## Description
 DocNexa is a private document workspace for creating, converting and organizing files directly in Chrome. Turn document photos into PDFs, merge and split pages, add text overlays, watermarks and visual signatures, and protect PDF copies with an opening password.
