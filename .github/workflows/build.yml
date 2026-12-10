@@ -76,6 +76,7 @@ jobs:
           node --check assistant.js
           node --check cloud-init.js
           node tests/cloud.cjs
+          node tests/drive-flow.cjs
           node tests/premium.cjs
           node tests/cloud-account.cjs
           node tests/portrait.cjs
