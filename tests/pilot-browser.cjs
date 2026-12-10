@@ -25,7 +25,7 @@ const root=path.resolve('.pilot-browser-extension'),profile=fs.mkdtempSync(path.
  const studio='chrome-extension://'+id+'/studio.html';
  await page.goto(studio);await page.evaluate(()=>{window.__fixtureOpenedTabs=[];chrome.tabs.create=async opts=>{window.__fixtureOpenedTabs.push(opts.url);return {id:999};};});await page.locator('.top [data-membership]').click();const dialog=page.locator('.premium-dialog[open]');
  const monthly=dialog.locator('[data-plan=monthly]'),yearly=dialog.locator('[data-plan=yearly]'),notice=dialog.locator('#premium-notice');
- async function login(){await dialog.locator('#premium-email').fill(email);await dialog.locator('#premium-password').fill('fixture-only-password');await dialog.getByRole('button',{name:'Sign in',exact:true}).click();await page.waitForFunction(()=>!document.querySelector('#premium-notice').textContent.includes('Working'));}
+ async function login(){await dialog.locator('#premium-email').fill(email);await dialog.locator('#premium-password').fill('fixture-only-password');await dialog.locator('#premium-form [type=submit]').click();await page.waitForFunction(()=>!document.querySelector('#premium-notice').textContent.includes('Working'));}
  async function refresh(){await dialog.locator('#premium-refresh').click();await page.waitForFunction(()=>!document.querySelector('#premium-notice').textContent.includes('Working'));}
  async function logout(){await dialog.locator('#premium-logout').click();await page.waitForFunction(()=>!document.querySelector('#premium-notice').textContent.includes('Working'));}
  assert.ok(await monthly.isDisabled());assert.ok(await yearly.isDisabled());

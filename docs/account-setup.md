@@ -1,0 +1,2 @@
+# DocNexa 2.1.4 Account UI
+Separate Login / Sign up entry, signup password confirmation, email confirmation and resend, Google sign-in, and account logout. Sign-in is now independent of membership service availability; paid tools still fail closed. Existing Supabase confirmation configuration and Google OAuth allowlist remain unchanged. Real signup email delivery and registered-ID OAuth remain to be tested. Password recovery uses existing Android account recovery/support, not an implemented Chrome reset flow. No public payment activation.
