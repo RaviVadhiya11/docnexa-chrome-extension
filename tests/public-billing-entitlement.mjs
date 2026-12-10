@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {evaluateMembership} from '../supabase/functions/docnexa-chrome-billing-public-candidate/entitlement.mjs';
+import {evaluateMembership} from '../supabase/functions/docnexa-chrome-billing/entitlement.mjs';
 const now=Date.parse('2026-12-09T12:00:00Z'),paid='2026-12-09T11:00:00Z';
 const make=()=>({now,userId:'user-a',planId:'plan-a',expectedPrice:'2.99',period:'MONTH',subscription:{id:'I-TEST',custom_id:'user-a',plan_id:'plan-a',status:'ACTIVE',billing_info:{last_payment:{time:paid,amount:{currency_code:'USD',value:'2.99'}},next_billing_time:'2027-01-09T11:00:00Z',outstanding_balance:{value:'0.00'},failed_payments_count:0}},transactions:[{id:'SALE-A',status:'COMPLETED',time:paid,amount_with_breakdown:{gross_amount:{currency_code:'USD',value:'2.99'}}}],events:[{event_type:'PAYMENT.SALE.COMPLETED',sale_id:'SALE-A',subscription_id:'I-TEST'}]});
 assert.equal(evaluateMembership(make()).active,true);

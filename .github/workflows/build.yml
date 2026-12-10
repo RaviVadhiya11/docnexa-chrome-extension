@@ -119,7 +119,7 @@ jobs:
         run: |
           mkdir -p .pilot-extension
           unzip -q dist/DocNexa-Chrome-Extension.zip -d .pilot-extension
-          python -c "from pathlib import Path; p=Path('.pilot-extension/billing-config.js'); s=p.read_text(); assert 'billingEnabled:false' in s; p.write_text(s.replace('billingEnabled:false','billingEnabled:true,pilot:true'))"
+          python -c "from pathlib import Path; p=Path('.pilot-extension/billing-config.js'); s=p.read_text(); assert 'billingEnabled:true' in s; p.write_text(s.replace('billingEnabled:true','billingEnabled:true,pilot:true'))"
           (cd .pilot-extension && zip -qr ../dist/DocNexa-Payment-Pilot.zip .)
           unzip -t dist/DocNexa-Payment-Pilot.zip >/dev/null
       - uses: actions/upload-artifact@v4
