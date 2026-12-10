@@ -1,4 +1,4 @@
-# Chrome Web Store listing — DocNexa v2.1.7
+# Chrome Web Store listing — DocNexa v2.2.0
 Title: DocNexa – PDF Scanner & Editor
 Category: Productivity
 Language: English
@@ -40,3 +40,6 @@ Version 2.0.0 includes Image Studio batch conversion, resizing, center crop and 
 Version 2.1.0: Image Studio adds social resize, watermark, original image ZIP, manual white brush and premium portrait background color replacement. Premium batch processing. 4K/8K UHD export supports PNG/JPG/WebP, with interpolation rather than AI super-resolution and a 35 MP limit. No real payment, AI cloud or Google OAuth activation implied.
 
 Version 2.1.2 configures the assigned Chrome OAuth client with only drive.file scope, exact store ID binding, user-confirmed PDF backup and restore, and Drive account information. Direct Drive connection remains unverified with a real account. Update privacy declarations to include optional Google Drive file transfer and account information; host permission www.googleapis.com is for Drive API requests. No automatic uploads or ads. Prior version statements about disabled direct OAuth are superseded by this configuration; public payments and remote AI remain disabled.
+
+## 2.2.0 release notes
+Added searchable category filters, Free/Premium filters, match counts, empty-state recovery, popup account and image studio shortcuts, accessible file-order controls and responsive UI polish. The 40 dashboard tool routes remain; some require a verified Premium membership. Public checkout and remote AI are disabled; do not advertise them as active. Google sign-in and Drive use registered OAuth configuration; live provider verification is pending. Standard ZIP only. Business email: business@toolnexaai.com. No advertising.

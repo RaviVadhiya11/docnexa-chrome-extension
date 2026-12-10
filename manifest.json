@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "DocNexa – PDF Scanner & Editor",
-  "version": "2.1.7",
+  "version": "2.2.0",
   "description": "Scan and recognize document text, convert PDFs and Office files, manage and encrypt documents locally.",
   "permissions": [
     "activeTab",
@@ -36,5 +36,6 @@
       "https://www.googleapis.com/auth/drive.file"
     ]
   },
-  "author": "ToolNexa AI"
+  "author": "ToolNexa AI",
+  "homepage_url": "https://toolnexaai.com/docnexa/index.html"
 }
