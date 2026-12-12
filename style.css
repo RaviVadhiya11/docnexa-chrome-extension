@@ -134,3 +134,90 @@ input:focus,textarea:focus,select:focus{border-color:#5b99ed;box-shadow:0 0 0 4p
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+
+/* Selected DocNexa theme: 09 Ocean Glass */
+:root{
+  --accent:#087e91;
+  --accent-deep:#075566;
+  --ink:#123b48;
+  --muted:#647f85;
+  --line:#d8eaee;
+  --surface:#fff;
+  --surface-soft:#edf8fa;
+}
+body{color:#123b48;background:radial-gradient(ellipse at 12% 0%,#fff 0,transparent 44%),linear-gradient(145deg,#f3fbfc,#eaf5f7)}
+a{color:#087e91}
+button:hover{border-color:#44b8bb;background:#edfbfb}
+.primary,.popup #open,.studio .big .primary,.plus-hero .primary{
+  background:linear-gradient(120deg,#0d9aa5,#087e91 65%,#075d74);
+  color:#fff;border:1px solid #50c8c6;box-shadow:0 7px 18px #087e9133
+}
+.primary:hover,.popup #open:hover{background:linear-gradient(120deg,#13aab1,#087e91);color:#fff}
+.premium-chip{background:linear-gradient(135deg,#124957,#075566);border-color:#77c9c4;color:#b6f2ef}
+.premium-chip:hover{background:linear-gradient(135deg,#176272,#087e91);color:#e4fffb}
+.studio{background:#eff8fa}
+.studio aside{background:#fbfefe;border-color:#d8eaee}
+.studio nav button.active{background:#e3f5f5;border-color:#bce3e3;color:#087e91;box-shadow:inset 3px 0 #087e91,0 3px 10px #087e9112}
+.studio .top{border-color:#d8eaee}
+.pill{background:#f4fcfc;border-color:#bfe5e4;color:#087e91}
+.dot{background:#23a780}
+.studio .big,.plus-hero{
+  background:radial-gradient(ellipse at 90% 10%,#11a4ab 0,transparent 48%),linear-gradient(115deg,#063f53,#075566 65%,#087e91);
+  border:1px solid #88d7d1;box-shadow:0 16px 34px #0755662b
+}
+.studio .big .eyebrow,.plus-hero .eyebrow{color:#a7f6ed}
+.studio .big .primary,.plus-hero .primary{background:#fff;color:#075566;border-color:#b6f2ef;box-shadow:0 7px 18px #032f3b36}
+.studio .big .primary:hover,.plus-hero .primary:hover{background:#e7fffb;color:#064657}
+.tile .symbol{background:linear-gradient(135deg,#11a4ab,#087e91);box-shadow:0 3px 8px #087e9133}
+.tile[data-tool=merge] .symbol,.tile[data-tool=signature] .symbol{background:linear-gradient(135deg,#4d7bd1,#087e91)}
+.tile[data-tool=convert] .symbol,.tile[data-tool=compress] .symbol{background:linear-gradient(135deg,#17aa96,#087e91)}
+.tile[data-tool=invoice] .symbol{background:linear-gradient(135deg,#deaa4a,#bd7931)}
+.tile[data-tool=watermark] .symbol{background:linear-gradient(135deg,#db7184,#bd3d49)}
+.symbol,.feature-mark,.plus-art-small{color:#fff}
+.feature-mark,.plus-art-small{background:linear-gradient(145deg,#55c9c2,#087e91);box-shadow:0 8px 20px #087e9138}
+.catalog-kicker,.catalog-filters button[aria-pressed=true],.release-highlights b{color:#087e91}
+.catalog-filters button[aria-pressed=true]{background:#e5f6f6;border-color:#b8e1e2;box-shadow:inset 0 0 0 1px #d2eeee}
+.searchbar{border-color:#b8e1e2}
+.searchbar input{background:#f2f9fa}
+.premium-banner{background:linear-gradient(130deg,#073f55,#087e91);border-color:#7bc9c6;box-shadow:0 12px 28px #0755662a}
+.premium-banner span,.premium-head span{color:#b6f2ef}
+.premium-banner .premium-chip{background:#d8f7f2;color:#124957;border:1px solid #a7e5dc}
+.premium-banner .premium-chip:hover{background:#edfffb}
+.premium-dialog{border-color:#b8e1e2;background:#f3fafb}
+.premium-head{background:linear-gradient(130deg,#063f53,#087e91)}
+.premium-head button{background:#ffffff22;color:#fff}
+.plan-grid article span{color:#087e91}
+.plan-grid article.pro-plan{border-color:#74c9c3;background:linear-gradient(#fff,#edfbf9)}
+.pro-plan button{background:#087e91;color:#fff}
+.account-panel,.auth-panel{border-color:#cce7e9}
+.auth-eyebrow{color:#087e91}
+.auth-switch{background:#edf8f8;border-color:#d8eaee}
+.auth-switch button[aria-pressed=true]{color:#087e91}
+.auth-panel #premium-form [type=submit]{background:linear-gradient(125deg,#075566,#087e91)}
+.auth-panel #premium-google{color:#075566;background:#effafa;border-color:#bfe5e4}
+input:focus,textarea:focus,select:focus{border-color:#39aeb0;box-shadow:0 0 0 4px #11a4ab20}
+.plus-drop{border-color:#abdcdc;background:linear-gradient(140deg,#eaf8f8,#f4fbfc)}
+.plus-drop:hover{border-color:#26a8ab;background:linear-gradient(140deg,#e0f6f5,#eefafa)}
+.plus-stage{background:#e7f1f4}
+.plus-doc[aria-current=true]{border-color:#78c8c7;background:#e8f8f7}
+#result a{border-color:#b8e1e2;color:#087e91}
+#status:not(:empty){border-color:#d8eaee;background:#fbfefe}
+.popup>header{border-color:#d8eaee}
+.popup .hero{
+  background:radial-gradient(ellipse at 95% 0%,#27c2be 0,transparent 53%),linear-gradient(135deg,#075566,#087e91);
+  border-color:#83d6d0;box-shadow:0 14px 28px #07556630
+}
+.popup .hero .eyebrow{color:#a7f6ed}
+.popup .hero h1{color:#fff}
+.popup .hero p{color:#dcffff}
+.popup .quick button{border-color:#d8eaee;color:#28616c}
+.popup #capture{background:#e8f7f8;color:#075566}
+.popup #notice:not(:empty){background:#e8f7f8;border-color:#c6e9e9;color:#075566}
+.popup footer{border-color:#d8eaee;color:#708c92}
+.cloud-grid article{border-color:#c7e4e7}
+.cloud-symbol{color:#087e91}
+.locker-banner{background:linear-gradient(135deg,#effafa,#dff3f2);border-color:#c0e3e2}
+.vault-dialog{border-color:#c7e4e7;background:linear-gradient(135deg,#fbfefe,#edf8fa)}
+#status.error{color:#b42336}
+@media(max-width:760px){.studio{background:#eff8fa}}
