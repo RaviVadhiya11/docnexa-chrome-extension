@@ -1,2 +1,4 @@
-# DocNexa 2.2.0 release
+## DocNexa 2.2.2 — Ocean Glass theme
+Scope: Chrome extension only. Applies the selected Ocean Glass theme consistently across the popup and full studio, including navigation, tool cards, premium surfaces and forms. Existing document tools and processing behavior are retained. Extension manifest version is 2.2.2 for Chrome Web Store update. Run the standard build and browser smoke tests before submitting the package.
+
 Scope: Chrome extension only, retaining ToolNexa AI branding and support. Dashboard categories/search, popup shortcuts, responsive layout, output/file controls and availability messaging. Existing engines, PayPal settings, Google OAuth, RLS and Android unchanged. No public paid checkout, AI activation or real OAuth/payment verification. New browser tests exercise filters and narrow viewport. Existing 40-route and document-engine smoke tests are retained. Submit the standard package only after successful CI and accurate listing disclosures.
